@@ -528,15 +528,16 @@ export default function GuestEventDetail({ eventId }: { eventId: number }) {
         </Row>
 
         <Card className={styles.statCard} style={{ marginTop: 12 }} styles={{ body: { padding: 16 } }}>
-          <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
-            <div style={{ flex: "1 1 320px", minWidth: 0 }}>
-              <div className={styles.eyebrow}>Security guest list link</div>
-              <div style={{ margin: "4px 0 8px", fontSize: 13, color: "#555" }}>
-                Share with the door team. Anyone with this link can search the list and mark arrivals
-                {event.is_active ? "." : " — currently closed."}
-              </div>
-              <Input readOnly value={event.public_list_url} style={{ fontFamily: "monospace", fontSize: 12 }} />
-            </div>
+          <div className={styles.eyebrow} style={{ marginBottom: 8 }}>
+            Security guest list link{event.is_active ? "" : " · closed"}
+          </div>
+          <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            <Input
+              readOnly
+              value={event.public_list_url}
+              style={{ flex: "1 1 320px", minWidth: 0, fontFamily: "monospace", fontSize: 12 }}
+              onFocus={(e) => e.target.select()}
+            />
             <Space wrap>
               <Button icon={<CopyOutlined />} onClick={() => copyText(event.public_list_url)}>
                 Copy
