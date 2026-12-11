@@ -30,7 +30,7 @@
   width: min(42vw, 480px);
   height: min(42vw, 480px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 164, 92, 0.14) 0%, transparent 68%);
+  display: none;
   pointer-events: none;
 }
 
@@ -56,7 +56,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--luxury-gold);
+  color: var(--text-faint);
 }
 
 .title {
@@ -136,7 +136,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--luxury-gold);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .reasons {
@@ -164,8 +164,8 @@
 }
 
 .reason:hover .iconWrap {
-  background: rgba(200, 164, 92, 0.12);
-  border-color: rgba(200, 164, 92, 0.28);
+  background: var(--bg-soft);
+  border-color: var(--line-strong);
   color: #f3e2bc;
 }
 
@@ -245,8 +245,8 @@
 }
 
 .featureItem:hover {
-  background: rgba(200, 164, 92, 0.08);
-  border-color: rgba(200, 164, 92, 0.22);
+  background: var(--bg-soft);
+  border-color: var(--line-strong);
 }
 
 .statsRail {

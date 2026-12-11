@@ -4,29 +4,3 @@
   gap: 12px;
   height: 100%;
 }
-
-.topBar {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.calibrateBtn {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: var(--luxury-cream);
-  color: rgba(0, 0, 0, 0.65);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.2s var(--ease),
-    border-color 0.2s var(--ease),
-    color 0.2s var(--ease);
-}
-
-.calibrateBtn:hover {
-  background: #fff;
-  border-color: rgba(0, 0, 0, 0.16);
-  color: var(--luxury-black);
-}

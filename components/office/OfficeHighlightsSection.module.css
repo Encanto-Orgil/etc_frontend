@@ -21,7 +21,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--luxury-gold);
+  color: var(--text-faint);
 }
 
 .title {
@@ -102,9 +102,9 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--luxury-gold);
-  background: rgba(200, 164, 92, 0.12);
-  border: 1px solid rgba(200, 164, 92, 0.22);
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--line-strong);
 }
 
 .metricLabel {

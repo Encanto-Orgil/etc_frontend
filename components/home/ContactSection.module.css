@@ -12,7 +12,7 @@
   width: min(40vw, 420px);
   height: min(40vw, 420px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 164, 92, 0.1) 0%, transparent 68%);
+  display: none;
   pointer-events: none;
   transform: translateX(35%);
 }
@@ -131,8 +131,8 @@
   padding: 5px 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(200, 164, 92, 0.35);
-  color: #8a6a2e;
+  border: 1px solid var(--line);
+  color: var(--text);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -193,14 +193,15 @@
 }
 
 .actionPrimary {
-  color: #0a0a0a;
-  background: var(--luxury-gold);
+  color: #fff;
+  background: var(--luxury-black);
+  border: 1px solid var(--luxury-black);
 }
 
 .actionPrimary:hover {
   transform: translateY(-1px);
-  background: #e0c068;
-  color: #0a0a0a;
+  background: var(--luxury-charcoal);
+  color: #fff;
 }
 
 .actionSecondary {
@@ -306,7 +307,7 @@
 }
 
 .otherLinks a:hover {
-  color: #8a6a2e;
+  color: var(--text);
 }
 
 .formColumn {
@@ -334,7 +335,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8a6a2e;
+  color: var(--text-faint);
 }
 
 .formTitle {

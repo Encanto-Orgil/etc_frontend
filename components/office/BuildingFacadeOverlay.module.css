@@ -51,7 +51,7 @@
   fill: rgba(255, 255, 255, 0.42) !important;
   stroke: rgba(255, 255, 255, 0.95) !important;
   stroke-width: 2;
-  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.55));
+  filter: none;
 }
 
 .available {
@@ -63,7 +63,7 @@
 .available.hovered {
   fill: rgba(74, 222, 128, 0.72) !important;
   stroke: rgba(187, 247, 208, 1) !important;
-  filter: drop-shadow(0 0 18px rgba(74, 222, 128, 0.85));
+  filter: none;
 }
 
 .rented {
@@ -75,7 +75,7 @@
 .rented.hovered {
   fill: rgba(248, 113, 113, 0.72) !important;
   stroke: rgba(254, 202, 202, 1) !important;
-  filter: drop-shadow(0 0 18px rgba(248, 113, 113, 0.8));
+  filter: none;
 }
 
 .inZone {
@@ -93,13 +93,13 @@
   fill: rgba(59, 130, 246, 0.58) !important;
   stroke: rgba(219, 234, 254, 1) !important;
   stroke-width: 2.5;
-  filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.75));
+  filter: none;
 }
 
 .rented.selected {
   fill: rgba(239, 68, 68, 0.65) !important;
   stroke: rgba(254, 226, 226, 1) !important;
-  filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.75));
+  filter: none;
 }
 
 .dimmed {

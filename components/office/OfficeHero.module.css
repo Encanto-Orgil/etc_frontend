@@ -115,8 +115,8 @@
   letter-spacing: 0.04em;
   border-radius: 12px;
   color: #0c0c0e;
-  background: #c9a962;
-  border: 1px solid #c9a962;
+  background: var(--luxury-cream);
+  border: 1px solid var(--luxury-cream);
   transition: transform 0.3s var(--ease), background 0.3s var(--ease);
 }
 

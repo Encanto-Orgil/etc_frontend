@@ -31,7 +31,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #b98e4c;
+  color: var(--text-faint);
 }
 
 .title {
