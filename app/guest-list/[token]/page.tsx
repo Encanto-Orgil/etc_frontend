@@ -15,6 +15,7 @@ import {
   type PublicGuestList,
   type PublicGuestRow,
 } from "@/lib/guestLists";
+import QrScanner, { type ScanFeedback } from "@/components/guests/QrScanner";
 import styles from "./guestList.module.css";
 
 type Filter = "all" | "pending" | "arrived";
@@ -95,6 +96,33 @@ export default function PublicGuestListPage({ params }: { params: Promise<{ toke
         : current,
     );
   };
+
+  const [scannerOpen, setScannerOpen] = useState(false);
+
+  const scan = useCallback(
+    async (code: string): Promise<ScanFeedback> => {
+      try {
+        const result = await publicCheckIn(token, { code, staff_name: staffName.trim() });
+        applyResult(result.guest, result.stats);
+        const table = `Ширээ ${result.guest.table_number || "—"}`;
+        if (result.already_checked_in) {
+          return {
+            tone: "warn",
+            title: `${result.guest.name} — аль хэдийн ирсэн`,
+            detail: `${formatClock(result.guest.checked_in_at)}-д бүртгэгдсэн · ${table}`,
+          };
+        }
+        return { tone: "ok", title: `${result.guest.name} — ирлээ`, detail: table };
+      } catch (err) {
+        if (err instanceof GuestListError && err.status === 404) {
+          return { tone: "error", title: "Бүртгэлгүй QR", detail: "Энэ урилга энэ event-ийн жагсаалтад алга." };
+        }
+        return { tone: "error", title: err instanceof Error ? err.message : "Алдаа гарлаа" };
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [token, staffName],
+  );
 
   const mark = async (guest: PublicGuestRow, undo = false) => {
     if (undo && !window.confirm(`${guest.name} — ирсэн тэмдэглэгээг цуцлах уу?`)) return;
@@ -203,7 +231,7 @@ export default function PublicGuestListPage({ params }: { params: Promise<{ toke
               type="search"
               inputMode="search"
               autoComplete="off"
-              placeholder="Нэр, утас эсвэл ширээний дугаараар хайх"
+              placeholder="Нэр, утас, ширээ хайх"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -213,6 +241,17 @@ export default function PublicGuestListPage({ params }: { params: Promise<{ toke
               </button>
             )}
           </div>
+          <button
+            type="button"
+            className={styles.scanBtn}
+            onClick={() => setScannerOpen(true)}
+            disabled={!event.is_active}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10" />
+            </svg>
+            QR уншуулах
+          </button>
           <div className={styles.controls}>
             <div className={styles.segment} role="tablist">
               {filters.map(([key, label]) => (
@@ -304,6 +343,8 @@ export default function PublicGuestListPage({ params }: { params: Promise<{ toke
           </div>
         ))}
       </section>
+
+      <QrScanner open={scannerOpen} onClose={() => setScannerOpen(false)} onScan={scan} />
 
       <div className={styles.toasts} aria-live="polite">
         {toasts.map((item) => (

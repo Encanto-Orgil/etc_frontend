@@ -161,6 +161,28 @@
   cursor: pointer;
 }
 
+.scanBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid #0c0c0c;
+  border-radius: 6px;
+  background: #0c0c0c;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.scanBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .controls {
   display: flex;
   gap: 8px;
@@ -420,6 +442,14 @@
 
   .toolbarInner {
     padding: 10px 16px;
+  }
+
+  .searchWrap {
+    flex: 1 1 0;
+  }
+
+  .scanBtn {
+    padding: 0 14px;
   }
 
   .controls {
