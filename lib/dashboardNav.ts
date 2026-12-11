@@ -59,6 +59,7 @@ export const DASHBOARD_MANAGEMENT_GROUPS: DashboardMenuGroup[] = [
       { key: "/dashboard/ballroom/invoices", label: "Invoices", path: "/dashboard/ballroom/invoices" },
       { key: "/dashboard/ballroom/quotes", label: "Quotes", path: "/dashboard/ballroom/quotes" },
       { key: "/dashboard/ballroom/contracts", label: "Contracts", path: "/dashboard/ballroom/contracts" },
+      { key: "/dashboard/ballroom/guests", label: "Guest Lists", path: "/dashboard/ballroom/guests" },
       { key: "/dashboard/ballroom/settings", label: "Settings", path: "/dashboard/ballroom/settings" },
     ],
   },
@@ -114,6 +115,7 @@ const PROPERTY_RENT_SCHEDULE_DETAIL_PATH = /^\/dashboard\/property\/rent-schedul
 const BALLROOM_INVOICE_DETAIL_PATH = /^\/dashboard\/ballroom\/invoices\/\d+$/;
 const BALLROOM_QUOTE_DETAIL_PATH = /^\/dashboard\/ballroom\/quotes\/\d+$/;
 const BALLROOM_CONTRACT_DETAIL_PATH = /^\/dashboard\/ballroom\/contracts\/\d+$/;
+const BALLROOM_GUEST_EVENT_DETAIL_PATH = /^\/dashboard\/ballroom\/guests\/\d+$/;
 
 export function getDashboardPageMeta(pathname: string) {
   const kindMatch = pathname.match(KIND_PATH);
@@ -147,6 +149,10 @@ export function getDashboardPageMeta(pathname: string) {
 
   if (BALLROOM_CONTRACT_DETAIL_PATH.test(pathname)) {
     return { eyebrow: "Ballroom Management / Contracts", title: "Contract Detail" };
+  }
+
+  if (BALLROOM_GUEST_EVENT_DETAIL_PATH.test(pathname)) {
+    return { eyebrow: "Ballroom Management / Guest Lists", title: "Guest List" };
   }
 
   if (CENTRO_PAGES[pathname]) {
@@ -188,6 +194,7 @@ export function getDashboardSelectedKey(pathname: string, projectId?: DashboardP
   if (BALLROOM_INVOICE_DETAIL_PATH.test(pathname)) return "/dashboard/ballroom/invoices";
   if (BALLROOM_QUOTE_DETAIL_PATH.test(pathname)) return "/dashboard/ballroom/quotes";
   if (BALLROOM_CONTRACT_DETAIL_PATH.test(pathname)) return "/dashboard/ballroom/contracts";
+  if (BALLROOM_GUEST_EVENT_DETAIL_PATH.test(pathname)) return "/dashboard/ballroom/guests";
 
   const exactGroupItem = DASHBOARD_MANAGEMENT_GROUPS.flatMap((group) => group.items).find(
     (item) => item.path === pathname,

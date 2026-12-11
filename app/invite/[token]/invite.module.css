@@ -1,0 +1,164 @@
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px 16px 40px;
+  background: #f7f4ef;
+  color: #0c0c0c;
+  font-family: var(--font-body);
+}
+
+.message {
+  color: #5c5c5c;
+  font-size: 15px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid #e6e0d6;
+  border-radius: 4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px;
+  border-bottom: 1px solid #ece7de;
+}
+
+.eyebrow,
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a8478;
+}
+
+.event {
+  padding: 32px 28px 26px;
+  text-align: center;
+  border-bottom: 1px solid #ece7de;
+}
+
+.title {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 8vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #3a3a3a;
+}
+
+.host {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #8a8478;
+}
+
+.guest {
+  padding: 26px 28px;
+  text-align: center;
+  border-bottom: 1px solid #ece7de;
+}
+
+.guestName {
+  margin: 6px 0 20px;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.facts {
+  display: flex;
+  justify-content: center;
+  border: 1px solid #ece7de;
+}
+
+.fact {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 8px;
+}
+
+.fact + .fact {
+  border-left: 1px solid #ece7de;
+}
+
+.fact strong {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.qrBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 28px 30px;
+}
+
+.qrHint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #5c5c5c;
+  text-align: center;
+}
+
+.arrived {
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: #1f5130;
+  background: #eef5ef;
+  border-radius: 999px;
+}
+
+.button {
+  margin-top: 18px;
+  padding: 11px 22px;
+  border: 1px solid #0c0c0c;
+  border-radius: 999px;
+  background: #0c0c0c;
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #2a2a2a;
+}
+
+.footer {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #8a8478;
+}
+
+@media print {
+  .page {
+    background: #ffffff;
+  }
+
+  .button {
+    display: none;
+  }
+}
