@@ -54,6 +54,7 @@ import {
   createGuest,
   deleteGuest,
   deleteGuestEvent,
+  downloadGuestQrCodes,
   downloadGuestTemplate,
   exportGuestEvent,
   fetchGuestEvent,
@@ -108,6 +109,7 @@ export default function GuestEventDetail({ eventId }: { eventId: number }) {
   const [listQrOpen, setListQrOpen] = useState(false);
 
   const [senderOpen, setSenderOpen] = useState(false);
+  const [downloadingQr, setDownloadingQr] = useState(false);
   const [sendingGuest, setSendingGuest] = useState(false);
 
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -453,6 +455,23 @@ export default function GuestEventDetail({ eventId }: { eventId: number }) {
             </Button>
             <Button icon={<FileExcelOutlined />} onClick={() => exportGuestEvent(event).catch((e) => message.error(errorText(e, "Export failed.")))}>
               Export
+            </Button>
+            <Button
+              icon={<QrcodeOutlined />}
+              loading={downloadingQr}
+              disabled={!guests.length}
+              onClick={async () => {
+                setDownloadingQr(true);
+                try {
+                  await downloadGuestQrCodes(event);
+                } catch (e) {
+                  message.error(errorText(e, "Download failed."));
+                } finally {
+                  setDownloadingQr(false);
+                }
+              }}
+            >
+              All QR codes
             </Button>
             <Button icon={<EditOutlined />} onClick={() => setEventFormOpen(true)}>
               Edit

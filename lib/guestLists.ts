@@ -259,6 +259,10 @@ export function clearInviteErrors(eventId: number) {
   return request<GuestEvent>(`/dashboard/ballroom/guest-events/${eventId}/clear-send-errors/`, { method: "POST" });
 }
 
+export function downloadGuestQrCodes(event: Pick<GuestEvent, "id" | "title">) {
+  return downloadFile(`/dashboard/ballroom/guest-events/${event.id}/qr-codes/`, `${event.title || "guests"} QR.zip`);
+}
+
 export function fetchGuests(eventId: number) {
   return request<Guest[]>(`/dashboard/ballroom/guests/?event=${eventId}`, {}, "Зочдыг ачаалж чадсангүй.");
 }
