@@ -29,7 +29,7 @@ function rowMatches(guest: PublicGuestRow, query: string, digits: string) {
   if (!query) return true;
   if (guest.table_number && guest.table_number.toLowerCase() === query) return true;
   if (digits.length >= 3 && phoneDigits(guest.phone).includes(digits)) return true;
-  return normalizeSearch(`${guest.name} ${guest.organization} ${guest.category} ${guest.note}`).includes(query);
+  return normalizeSearch(`${guest.name} ${guest.email ?? ""} ${guest.organization} ${guest.category} ${guest.note}`).includes(query);
 }
 
 export default function PublicGuestListPage({ params }: { params: Promise<{ token: string }> }) {
@@ -288,7 +288,7 @@ export default function PublicGuestListPage({ params }: { params: Promise<{ toke
         <div className={`${styles.row} ${styles.headRow}`}>
           <span className={styles.cNum}>#</span>
           <span className={styles.cName}>Нэр</span>
-          <span className={styles.cPhone}>Утас</span>
+          <span className={styles.cPhone}>Утас / Имэйл</span>
           <span className={styles.cTable}>Ширээ</span>
           <span className={styles.cAction}>Төлөв</span>
         </div>
@@ -308,13 +308,15 @@ export default function PublicGuestListPage({ params }: { params: Promise<{ toke
               {guest.category && <em className={styles.badge}>{guest.category}</em>}
               <span className={styles.mobileMeta}>
                 <b>Ширээ {guest.table_number || "—"}</b>
-                {guest.phone ? ` · ${guest.phone}` : ""}
+                {guest.phone || guest.email ? ` · ${guest.phone || guest.email}` : ""}
               </span>
               {(guest.organization || guest.note) && (
                 <small>{[guest.organization, guest.note].filter(Boolean).join(" · ")}</small>
               )}
             </span>
-            <span className={styles.cPhone}>{guest.phone || "—"}</span>
+            <span className={styles.cPhone} title={guest.phone ? undefined : guest.email || undefined}>
+              {guest.phone || guest.email || "—"}
+            </span>
             <span className={styles.cTable}>
               {guest.table_number || "—"}
             </span>

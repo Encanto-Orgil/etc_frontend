@@ -250,7 +250,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 140px 80px 130px;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(140px, 240px) 80px 130px;
   align-items: center;
   gap: 12px;
   min-height: 58px;
@@ -323,6 +323,9 @@
 .cPhone {
   font-variant-numeric: tabular-nums;
   color: #3a3a3a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .cTable {

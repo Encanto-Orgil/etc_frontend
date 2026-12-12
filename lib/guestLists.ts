@@ -92,6 +92,7 @@ export type PublicGuestRow = {
   id: number;
   name: string;
   phone: string;
+  email?: string;
   table_number: string;
   seat_count: number;
   organization: string;
