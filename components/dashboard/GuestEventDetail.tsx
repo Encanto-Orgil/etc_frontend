@@ -611,31 +611,32 @@ export default function GuestEventDetail({ eventId }: { eventId: number }) {
         onCancel={() => setEditingGuest(null)}
         forceRender
       >
-        <Form form={guestForm} layout="vertical" requiredMark={false}>
+        {/* Browser contact autofill would overwrite the guest's name with the admin's own. */}
+        <Form form={guestForm} name="guestForm" layout="vertical" requiredMark={false} autoComplete="off">
           <Form.Item name="name" label="Name" rules={[{ required: true, message: "Enter the guest's name" }]}>
-            <Input />
+            <Input autoComplete="off" />
           </Form.Item>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 80px 1.4fr", gap: 12 }}>
             <Form.Item name="phone" label="Phone">
-              <Input inputMode="tel" />
+              <Input inputMode="tel" autoComplete="off" />
             </Form.Item>
             <Form.Item name="table_number" label="Table">
-              <Input />
+              <Input autoComplete="off" />
             </Form.Item>
             <Form.Item name="email" label="Email" rules={[{ type: "email", message: "Invalid email" }]}>
-              <Input inputMode="email" />
+              <Input inputMode="email" autoComplete="off" />
             </Form.Item>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
             <Form.Item name="organization" label="Organisation">
-              <Input />
+              <Input autoComplete="off" />
             </Form.Item>
             <Form.Item name="category" label="Category" extra="e.g. VIP, Press, Family">
-              <Input />
+              <Input autoComplete="off" />
             </Form.Item>
           </div>
           <Form.Item name="note" label="Note for security">
-            <Input />
+            <Input autoComplete="off" />
           </Form.Item>
         </Form>
       </Modal>
